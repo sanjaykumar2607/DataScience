@@ -1,5 +1,7 @@
 # E-commerce sales analytics
 
+[Full project guide](GUIDE.md) | [Power BI preview](Retail-Overview.png) | [Pandas practice](Lesson-10-Practice.py)
+
 Lesson 1 explores invoice lines, quantities and value using the UCI Online Retail dataset. Compare the Excel calculation with a Python script that uses decimal arithmetic.
 
 ## Run
@@ -18,3 +20,4 @@ The first invoice contains seven product lines and 40 units worth £139.12. The 
 ## Source
 
 Daqing Chen, [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository (2015). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original workbook and a CSV with standardized dates and numeric prices are included.
+

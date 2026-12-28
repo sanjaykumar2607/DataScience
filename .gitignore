@@ -6,3 +6,6 @@ __pycache__/
 *.tmp
 *.log
 Practice/
+
+Results/
+**/.pbi/
