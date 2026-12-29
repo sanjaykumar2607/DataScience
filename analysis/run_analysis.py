@@ -12,7 +12,7 @@ def analyze(df):
         df.to_sql("transactions", db, if_exists="replace", index=False, chunksize=10000)
         for view in ("customers", "stock", "markets", "performance", "sales"):
             db.execute(f"DROP VIEW IF EXISTS {view}")
-        db.executescript((ROOT / "analysis.sql").read_text())
+        db.executescript((ROOT / "analysis/analysis.sql").read_text())
         for view in ("performance", "markets", "stock", "customers"):
             table = pd.read_sql_query(f"SELECT * FROM {view}", db)
             table.to_csv(OUT / (view + ".csv"), index=False, encoding="utf-8-sig")

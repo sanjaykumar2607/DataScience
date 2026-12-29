@@ -8,7 +8,7 @@ from pathlib import Path
 invoice = "536365"
 if len(sys.argv) > 1:
     invoice = sys.argv[1]
-file = Path(__file__).parent / "Data" / "transactions.csv"
+file = Path(__file__).resolve().parent.parent / "Data" / "transactions.csv"
 
 line_count = 0
 unit_count = 0

@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import pandas as pd
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 sales = pd.read_csv(root / 'Results/performance.csv').rename(columns={
     'Month':'month', 'Country':'country', 'CustomerStatus':'status',
     'Invoices':'orders', 'Units':'units', 'Amount':'amount'

@@ -1,8 +1,8 @@
-"""Run from 02-Ecommerce. Amount in performance.csv is in thousandths of GBP."""
+"""Run after run_analysis.py. Amount in performance.csv is in thousandths of GBP."""
 from pathlib import Path
 import pandas as pd
 
-root = Path.cwd()
+root = Path(__file__).resolve().parent.parent
 df = pd.read_csv(root / "Results/performance.csv")
 monthly = df.groupby("Month")[["Amount", "Units", "Invoices"]].sum().sort_index()
 assert list(monthly.index) == list(pd.period_range("2010-12", "2011-12", freq="M").astype(str))

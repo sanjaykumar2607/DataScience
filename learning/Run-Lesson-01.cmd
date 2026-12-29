@@ -1,9 +1,9 @@
 @echo off
 setlocal
-cd /d "%~dp0"
-set "PYTHON=..\..\.runtime\python.exe"
+cd /d "%~dp0.."
+set "PYTHON=.venv\Scripts\python.exe"
 if not exist "%PYTHON%" set "PYTHON=python"
-"%PYTHON%" lesson_01.py || goto failed
+"%PYTHON%" analysis/lesson_01.py || goto failed
 
 if /i not "%~1"=="--test" pause
 exit /b 0

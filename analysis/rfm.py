@@ -1,7 +1,10 @@
+from pathlib import Path
 import pandas as pd
 
+results = Path(__file__).resolve().parent.parent / "Results"
+
 # Snapshot: 10 Dec 2011, one day after the last transaction.
-df = pd.read_csv("Results/customers.csv", dtype={"CustomerID":"string"})
+df = pd.read_csv(results / "customers.csv", dtype={"CustomerID":"string"})
 assert df.CustomerID.is_unique and df.CustomerID.notna().all()
 for score, col in [("R","RecencyDays"), ("F","Frequency"), ("M","MonetaryGBP")]:
     # Equal values receive the same average rank. Fewer days is better.
@@ -28,5 +31,5 @@ summary = df.groupby("Segment").agg(Customers=("CustomerID","size"),
     GrossGBP=("MonetaryGBP","sum"), AvgDays=("RecencyDays","mean"))
 assert summary.Customers.sum() == 4338
 print(summary.round(2))
-df.to_csv("Results/rfm_customers.csv", index=False)
-summary.round(2).to_csv("Results/rfm_summary.csv")
+df.to_csv(results / "rfm_customers.csv", index=False)
+summary.round(2).to_csv(results / "rfm_summary.csv")

@@ -2,20 +2,19 @@
 
 ## Run
 
-From the project root, double-click Run-Analysis.cmd on this PC. On a fresh Python 3.12 installation use these commands:
+Run these commands from the project root with Python 3.12.
 
     python -m pip install -r requirements.txt
-    python lesson_10.py
-    python run_analysis.py
+    python run.py
 
-The first script checks and exports cleaned lines. The second rebuilds those outputs and the SQLite database. Close any open Results CSVs before running again. No original workbook is changed.
+The runner checks the reference invoice, cleans the data, rebuilds SQLite and exports the monthly and RFM reports. Close any open Results CSVs before running again. No original workbook is changed.
 
 ## Where to look
 
-- Lesson-10-Practice.py contains prompts. Copy it into Practice before editing. Run from the project root.
-- lesson_10.py is the reference solution. Cancellation takes precedence, followed by quantity, then price. Review flags preserve every row.
+- learning/Lesson-10-Practice.py contains prompts. Copy it into Practice before editing. Run from the project root.
+- analysis/lesson_10.py is the reference solution. Cancellation takes precedence, followed by quantity, then price. Review flags preserve every row.
 - Results/cleaned.csv contains all original columns and the audit columns. Guest marks missing IDs only.
-- Results/retail.sqlite contains the transactions table and SQL views defined in analysis.sql. Amount, SalesMilliGBP and LineMilliGBP use thousandths of a pound. Divide by 1,000 for GBP.
+- Results/retail.sqlite contains the transactions table and SQL views defined in analysis/analysis.sql. Amount, SalesMilliGBP and LineMilliGBP use thousandths of a pound. Divide by 1,000 for GBP.
 - Results/markets.csv ranks countries by gross sales. Results/stock.csv ranks stock codes, including non-merchandise codes, with one example label per code.
 - Results/customers.csv contains recency in days at 10 December 2011, distinct invoice count and gross monetary value for 4,338 identified buyers. No missing customer is treated as an individual.
 - Open PowerBI/Retail.pbip in Power BI Desktop, then choose Refresh. The report contains a fixed snapshot of Results/performance.csv. Refresh reloads the snapshot and does not read subsequent edits to your CSV.

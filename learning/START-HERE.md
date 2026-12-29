@@ -6,9 +6,9 @@
 2. Compare rows 2–8. Column A repeats invoice 536365. Column B changes as the customer buys different products. Row 9 starts a different invoice.
 3. In I1 type LineTotal. In I2 type =D2*F2 and fill down to I8. Quantity times unit price gives one line's value in pounds.
 4. In J2 enter =SUM(D2:D8) for units. In K2 enter =SUM(I2:I8) for the invoice total.
-5. Double-click Run-Lesson-01.cmd on this PC. It uses the workspace Python runtime. If you move this folder elsewhere, install Python 3 and run `python lesson_01.py`. No additional packages are required.
+5. Install Python 3.12 and run `python analysis/lesson_01.py` from the project root, or double-click `learning/Run-Lesson-01.cmd` on Windows. No additional packages are required.
 6. Check your answers against 7 lines, 40 units and £139.12. If you get a different total, check whether row 9 was included.
-7. For your own exercise, calculate invoice 536366 in Excel. Then open lesson_01.py in a text editor, change the invoice string to "536366", save and run again. Explain why counting rows overstates the number of invoices.
+7. For your own exercise, calculate invoice 536366 in Excel. Then open analysis/lesson_01.py in a text editor, change the invoice string to "536366", save and run again. Explain why counting rows overstates the number of invoices.
 
 ## Data notes
 

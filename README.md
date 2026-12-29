@@ -1,38 +1,64 @@
 # RetailLens | E-commerce sales and customer analysis
 
-[Explore sales](https://sanjaykumar2607.github.io/RetailLens/) · [Customer segments](https://sanjaykumar2607.github.io/RetailLens/#customers) · [Analysis method](https://sanjaykumar2607.github.io/RetailLens/#method)
+[Live dashboard](https://sanjaykumar2607.github.io/RetailLens/) · [Download ZIP](https://github.com/sanjaykumar2607/RetailLens/archive/refs/heads/main.zip) · [Power BI project](PowerBI/Retail.pbip) · [Source files](analysis/)
 
-**Which customers and markets account for the most sales?** The UK accounted for 84.61% of gross sales. Among buyers with a customer ID, 911 Champions generated 63.8% of sales. The 405 at-risk buyers are a possible audience for a controlled retention experiment.
+The UK accounted for **84.61%** of gross sales. Among customers with an ID, 911 Champions generated 63.8% of sales. The 405 at-risk buyers are a possible audience for a controlled retention experiment.
 
-![RetailLens interactive dashboard](Preview.png)
+Try the **Germany** filter and compare gross sales with the SQL result of **£228,867.14**. Reset the filters to return to **£10,666,684.54** across 19,960 sales invoices.
 
-## Reproduce the analysis
+![RetailLens dashboard overview](docs/preview.png)
 
-Use Python 3.12 from the project root. The source CSV is included.
+## Open the dashboard
+
+1. [Download the complete project](https://github.com/sanjaykumar2607/RetailLens/archive/refs/heads/main.zip) and extract the ZIP.
+2. Open `RetailLens-main/docs/index.html` in a browser.
+3. To edit the project, open the extracted folder in VS Code. Keep the folder structure intact.
+
+The included browser dashboard runs without Python or Power BI.
+
+## Rebuild the analysis
+
+Use Python 3.12. Run these commands from the extracted folder. Only the package installation needs internet access.
 
 ```sh
 python -m pip install -r requirements.txt
-python run_analysis.py
-python rfm.py
-python build_site.py
+python run.py
 ```
 
-Open docs/index.html locally. The browser uses aggregated data only. GitHub Pages serves docs/. The [Power BI project](PowerBI/Retail.pbip) has its own embedded snapshot. Open it in Power BI Desktop and choose Refresh. See the [report preview](Retail-Overview.png) and [analysis guide](GUIDE.md).
+Close any open result spreadsheets first. The runner checks invoice 536365, cleans the CSV, runs SQLite queries, calculates monthly growth and RFM segments, then rebuilds `docs/data.js`. Reload `docs/index.html` to view the result.
 
-| Stage | Implementation |
-|---|---|
-| Validation and cleaning | [Pandas](lesson_10.py) checks missing IDs, duplicate lines and cancellation priorities. |
-| Market and buyer analysis | [SQLite](analysis.sql) groups invoice lines and ranks markets. |
-| Segmentation | [RFM](rfm.py) uses 10 December 2011 as the reference date. Tied values receive their average percentile rank. |
-| Trends | [Monthly analysis](monthly.py) excludes incomplete December 2011 from month-on-month comparisons. |
-| Reporting | [Interactive dashboard](docs/index.html) exports filtered monthly data. The Power BI model uses six DAX measures. |
+### Outputs
+
+- `Results/retail.sqlite` contains the transactions and analytical views.
+- `Results/quality.csv`, `markets.csv` and `monthly_sales.csv` cover data quality, market share and growth.
+- `Results/rfm_summary.csv` summarizes 4,338 identified buyers. The reference date is 10 December 2011. Ties receive average percentile ranks.
+- Check the reference invoice without installing pandas using `python analysis/verify.py` (7 lines, 40 units, £139.12).
+
+On Windows, you can also use `Run-Analysis.cmd` after setup. Generated files in `Results/` are excluded from Git.
+
+## Edit the Power BI report
+
+Open `PowerBI/Retail.pbip` in Power BI Desktop on Windows. Keep the adjacent `.Report` and `.SemanticModel` folders together. Choose **Home → Refresh** to load the embedded snapshot. Rebuilding the Python results does not replace that snapshot.
+
+## Project files
+
+| Location | Purpose |
+| --- | --- |
+| [Data](Data/) | Original Excel workbook and normalized transaction CSV |
+| [Cleaning](analysis/lesson_10.py) · [SQL](analysis/analysis.sql) | Inspect validation rules, market rankings and sales views |
+| [Monthly trends](analysis/monthly.py) · [RFM](analysis/rfm.py) | Edit growth and customer scoring rules |
+| [Site export](analysis/build_site.py) · [Dashboard](docs/) | Regenerate aggregate data and edit browser interactions |
+| [Power BI](PowerBI/) · [Report preview](docs/report.png) | Inspect the report and six DAX measures |
+| [Invoice exercise](learning/START-HERE.md) · [Analysis guide](learning/GUIDE.md) | Follow the Excel and Python exercises |
 
 ## Scope and checks
+
+The last month ends on 9 December 2011, so the growth calculation excludes it from month-to-month comparisons.
 
 541,909 lines yield 530,104 positive sales lines and 19,960 distinct sales invoices. Gross sales before returns total £10,666,684.54. The same metric for Germany is £228,867.14. Unidentified transactions count toward gross sales but do not enter RFM scoring. Identical lines remain included because the dataset lacks a unique line ID. Service charges can appear among stock codes. Costs are unavailable.
 
 ## Data credit
 
-Daqing Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original Excel workbook and CSV derivative with standardized dates and prices. [Invoice exercise and field notes](START-HERE.md).
+Daqing Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original Excel workbook and CSV derivative with standardized dates and prices. [Invoice exercise and field notes](learning/START-HERE.md).
 
 Independent portfolio project by Sanjay Kumar Tummala.
