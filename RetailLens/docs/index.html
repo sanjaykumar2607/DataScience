@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetailLens | Sanjay Kumar Tummala</title>
+<meta name="description" content="Explore a UK retailer’s sales, invoice sizes and customer segments across 19,960 sales invoices. An interactive analysis by Sanjay Kumar Tummala.">
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap top"><a class="logo" href="#sales"><svg viewBox="0 0 40 40" width="37" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#beef92"/><path d="M10 29V19m10 10V13m10 16V8" stroke="#123d39" stroke-width="6"/></svg>RetailLens</a>
+<nav><a href="#sales">Sales</a><a href="#customers">Customers</a><a href="#method">Method</a></nav>
+<span class="by">Sanjay Kumar Tummala</span></div></header>
+<main class="wrap">
+<section id="sales">
+<div class="row"><div><div class="eyebrow">Online retail &nbsp; / &nbsp; United Kingdom</div><h1>Sales performance</h1><p>1 Dec 2010 – 9 Dec 2011 &nbsp; · &nbsp; GBP</p></div>
+<button id="download">Export monthly CSV &nbsp; ↓</button></div>
+<div class="controls"><label>Market<select id="market"><option value="">All markets</option></select></label><label>Customer ID<select id="status"><option value="">All records</option><option value="Identified">Identified</option><option value="Guest">Missing ID</option></select></label>
+<label class="check"><input type="checkbox" id="complete">Full months only</label><button id="reset">Reset</button></div>
+<div class="metrics" aria-live="polite" id="metrics"></div>
+<div class="grid"><article><div class="row"><h2>Monthly trend</h2><select id="measure" aria-label="Trend metric"><option value="amount">Gross sales</option><option value="orders">Invoices</option><option value="units">Units sold</option></select></div>
+<div id="detail" aria-live="polite"></div><div id="chart"></div>
+<small id="caveat"></small></article>
+<article><h2>Leading markets</h2><p>Gross sales · select a market to filter</p><div id="rank"></div></article></div>
+<div class="note" id="story"></div></section>
+<section id="customers" hidden>
+<div class="eyebrow">Customer analysis &nbsp; / &nbsp; 10 Dec 2011</div><h1>Who drives sales?</h1>
+<p>All markets, full period. This analysis covers 4,338 buyers with a customer ID.</p>
+<div class="spot"><strong>21% of buyers generated 64% of identified sales.</strong><p>The 911 Champions bought recently, ordered often and spent more than most buyers. Compare their share of customers with their share of sales below.</p></div>
+<article><div class="row"><h2>Customer segments</h2><select id="segmentMetric" aria-label="Rank segments by"><option value="GrossGBP">Sales share</option><option value="Customers">Buyer share</option></select></div><div id="segments"></div></article>
+<div class="note">405 previously frequent or high-spending buyers were classified as at risk. Test a win-back offer against a control group before expanding it.</div></section>
+<section id="method" hidden>
+<div class="eyebrow">Case study &nbsp; / &nbsp; Sanjay Kumar Tummala</div><h1>Behind the numbers</h1>
+<p>Python and Pandas · SQLite · Power BI and DAX</p>
+<div class="grid method"><article><h2>From rows to invoices</h2><p>Of 541,909 lines, 9,288 were cancellations, 1,336 more had nonpositive quantities and 1,181 more had nonpositive prices. The remaining 530,104 lines belonged to 19,960 distinct sales invoices.</p>
+<h2>How sales are measured</h2><p>Quantity × unit price, including eligible service charges. Gross sales exclude cancellations and are measured before returns. Product costs are unavailable, so profit cannot be calculated.</p>
+<h2>Duplicate sensitivity</h2><p>5,226 extra identical sales lines contributed £24,573.74. They remain in the totals because identical lines can represent genuine purchases.</p>
+<h2>Customer scoring</h2><p>Buyers are scored from 1 to 5 by recency, frequency and monetary value, using average ranks for ties. Champions scored at least 4 on all three. Missing IDs remain in sales totals and are excluded from customer scoring.</p></article>
+<article><h2>Power BI report</h2><a href="report.png"><img src="report.png" alt="Power BI sales report showing KPIs, market rankings and monthly performance"></a><p>Select the image for a larger view.</p><h2>Source and scope</h2><p>Daqing Chen, <a href="https://doi.org/10.24432/C5BW33">Online Retail</a>, UCI Machine Learning Repository, 2015. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dates, labels and amounts were standardized and aggregated for this analysis.</p></article></div></section>
+</main><footer class="wrap">RetailLens &nbsp; / &nbsp; Sanjay Kumar Tummala &nbsp; · &nbsp; UCI Online Retail dataset</footer></body></html>
