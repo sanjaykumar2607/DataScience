@@ -1,14 +1,34 @@
-# Data Science | Sanjay Kumar Tummala
+# Data Science & Analytics | Sanjay Kumar Tummala
 
-[Portfolio](https://sanjaykumar2607.github.io/DataScience/) · [CityPulse dashboard](https://sanjaykumar2607.github.io/DataScience/CityPulse/dashboard/) · [RetailLens dashboard](https://sanjaykumar2607.github.io/DataScience/RetailLens/)
+[Portfolio](https://sanjaykumar2607.github.io/DataScience/) · [CityPulse](https://sanjaykumar2607.github.io/DataScience/CityPulse/dashboard/) · [RetailLens](https://sanjaykumar2607.github.io/DataScience/RetailLens/)
 
-| Project | Question | Evidence |
-| --- | --- | --- |
-| [CityPulse](CityPulse/) | Which transport requests need a closer look? | 11,001 of 17,436 NYC requests had a recorded closure within seven days. The remaining records include missing and reversed timestamps. |
-| [RetailLens](RetailLens/) | Which customers might benefit from retention outreach? | RFM analysis of 4,338 identified buyers identified 405 at-risk customers for a possible controlled experiment. |
+## Add a new project
 
-Each folder contains the input data, Python and SQL analysis, a Power BI project, validation scripts and an independent browser dashboard. Follow the README inside each folder to reproduce its results.
+1. Publish the project at its own URL. It can live in a separate repository or on another host.
+2. [Edit projects.json](https://github.com/sanjaykumar2607/DataScience/edit/main/projects.json). Add a new object inside the array, with a comma between projects. Put featured work first.
+3. Replace the example text and links below with your own. Commit to main, check [deployment status](https://github.com/sanjaykumar2607/DataScience/actions/workflows/pages.yml), then open the live project from the portfolio.
 
-## Update the portfolio
+```json
+{
+  "title": "Project name",
+  "category": "Business domain",
+  "summary": "What question did you investigate?",
+  "finding": "Describe your method, a measured result and its limitation.",
+  "tools": ["Python", "SQL"],
+  "live": "https://example.com/project/",
+  "label": "Open project",
+  "source": "https://github.com/OWNER/REPOSITORY",
+  "image": "./assets/preview.webp"
+}
+```
 
-Edit the project cards in `index.html` and each dashboard in its own `docs/` directory. Run `node build.mjs` with Node 22 or later to assemble the site and check local links. Open `_site/index.html` to preview. GitHub Pages uses the Actions workflow to publish the portfolio and both dashboards together. The analysis checks run separately for each project.
+Only title, category, summary, finding and live are required. Omit source for private projects. For a preview, add a public screenshot to assets and set image to its relative path. Omit image to use a text card. The button defaults to “Open dashboard”. Use HTTPS for external links. Card order follows the file.
+
+## Analysis and publishing
+
+- [CityPulse](CityPulse/) analyzes 17,436 transportation requests and separates data quality issues from closure performance.
+- [RetailLens](RetailLens/) analyzes e-commerce sales and groups 4,338 identified customers by recency, frequency and spend.
+
+The landing page reads aggregate RetailLens data at build time. It compares December 2010 through November 2011. December 2011 is excluded because coverage ends on the ninth.
+
+Run `node build.mjs` with Node 22 or later and open `_site/index.html`. This generates static project cards, validates local links and copies the two existing dashboards from their docs directories without changing them. External projects only need a link. Edit the introduction, research and contact information in `index.html`, styles in `portfolio.css` and chart interactions in `chart.js`. The Pages workflow publishes the assembled site. Each analysis has its own verification workflow.

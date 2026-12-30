@@ -3,61 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data science | Sanjay Kumar Tummala</title>
-<meta name="description" content="I use transaction and service records to answer operational questions. These dashboards include the input data, analysis scripts and checks behind the numbers.">
-<link rel="stylesheet" href="portfolio.css">
-
+<title>Data Science &amp; Analytics | Sanjay Kumar Tummala</title>
+<meta name="description" content="Sanjay Kumar Tummala’s data science portfolio. Explore interactive dashboards, reproducible Python and SQL analysis, Power BI reports and academic machine learning projects.">
+<link rel="canonical" href="https://sanjaykumar2607.github.io/DataScience/">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=3">
+<script defer src="chart.js"></script>
 </head>
-<body>
-<header><a class="brand" href="https://sanjaykumar2607.github.io/">SKT / Portfolio</a>
-<nav aria-label="Portfolio"><a href="https://sanjaykumar2607.github.io/">Overview</a>
-<a href="https://sanjaykumar2607.github.io/networkportfolio/">Networking</a>
-<a aria-current="page" href="https://sanjaykumar2607.github.io/DataScience/">Data Science</a>
-<a href="https://sanjaykumar2607.github.io/CyberSecurity/">Cybersecurity</a></nav></header>
+<body id="top">
+<a class="skip" href="#analysis">Skip to projects</a>
+<header><div class="wrap bar">
+<a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="36" height="36">Sanjay Kumar Tummala</a>
+<nav id="menu" aria-label="Site"><a href="#analysis">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+<a class="home" href="https://sanjaykumar2607.github.io/">Main portfolio <span>↗</span></a>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+</div></header>
 <main>
-<div class="hero"><section>
-<div><small>Python · SQL · Power BI · DAX</small>
-<h1>Data science</h1>
-<p>I use transaction and service records to answer operational questions. These dashboards include the input data, analysis scripts and checks behind the numbers.</p>
-<div class="links"><a class="button" href="#analysis">View dashboards →</a><a href="https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view">Résumé</a><a href="https://github.com/sanjaykumar2607/DataScience">GitHub</a></div></div>
-<a href="./CityPulse/dashboard/"><img src="./CityPulse/1.png" alt="Open CityPulse’s borough and service request dashboard"></a>
-</section></div>
-<section id="analysis">
-<h2>Reproducible analysis</h2>
-<div class="grid">
-<article>
-<small>CityPulse / SQLite</small>
-<h3>Which requests need review?</h3>
-<p>11,001 of 17,436 NYC transportation requests had a recorded closure within seven days. The remainder includes 524 missing and 36 reversed timestamps. I would review those separately before judging delays.</p>
-<div class="links"><a href="./CityPulse/dashboard/">Dashboard</a> <a href="https://github.com/sanjaykumar2607/DataScience/tree/main/CityPulse">Source &amp; data</a></div>
-</article>
-<article>
-<small>RetailLens / RFM</small>
-<h3>Who might return to shop?</h3>
-<p>I segmented 4,338 identified buyers by recency, frequency and spend. For the 405 at-risk buyers, I propose comparing repeat purchases over 60 days in randomized outreach and control groups.</p>
-<div class="links"><a href="./RetailLens/">Dashboard</a> <a href="https://github.com/sanjaykumar2607/DataScience/tree/main/RetailLens">Source &amp; data</a></div>
-</article>
+<div class="hero">
+<div class="wrap split">
+<div class="intro">
+<small>Data science portfolio</small>
+<h1>Data Science<br><em>&amp; Analytics</em></h1>
+<p>I’m Sanjay, a Computer Science graduate in Hyderabad. I use Python, SQL and Power BI to investigate service delays and customer behavior.</p>
+<div class="actions"><a href="#analysis" class="button">Explore projects <span>↓</span></a><a class="resume" href="https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5v5h5M9 12h6m-6 4h6"/></svg>Résumé</a></div>
 </div>
-</section>
-<section id="research">
-<h2>Academic projects</h2>
-<div class="grid">
-<article>
-<small>NLP / Classification</small>
-<h3>Fake news detection</h3>
-<p>I compared six classifiers using bag-of-words and TF-IDF representations of news text. The workflow included text cleaning, lemmatization and model tuning.</p>
-<div class="links"></div>
-</article>
-<article>
-<small>Computer vision / Keras</small>
-<h3>Deepfake detection</h3>
-<p>I trained a custom convolutional network as a baseline and explored transfer learning with Xception for real and manipulated image classification.</p>
-<div class="links"></div>
-</article>
+<figure aria-label="Interactive RetailLens monthly sales and orders">
+<div class="chart-top"><a href="./RetailLens/" class="chart-name"><img src="assets/mark.svg" width="24" height="24" alt="">RetailLens ↗</a>
+<div class="switch" role="group" aria-label="Chart metric"><button aria-pressed="true">Sales</button><button aria-pressed="false">Orders</button></div></div>
+<div class="metric"><div id="period">Gross sales · November 2011</div>
+<div class="value"><strong id="number">£1,509,496</strong><span id="growth">↑ 30.7%</span></div></div>
+<div id="chart">
+<svg viewBox="0 0 480 198" role="img" aria-label="Monthly trend from December 2010 to November 2011"></svg>
+<input type="range" min="0" max="11" value="11" aria-label="Explore month">
 </div>
+<figcaption><span>Change vs. previous month</span><a href="./RetailLens/">View dashboard ↗</a></figcaption>
+<noscript>Gross sales rose from £1.15m in October to £1.51m in November 2011.</noscript>
+</figure>
+</div>
+</div>
+<section id="analysis" class="wrap section">
+<div class="heading"><div><small>Applied analytics</small><h2>Selected projects</h2></div>
+<a href="https://github.com/sanjaykumar2607/DataScience">View GitHub ↗</a></div>
+<div class="grid"><!-- projects --></div>
 </section>
+<div class="tint"><section id="research" class="wrap section">
+<small>Academic research</small><h2>Machine learning</h2>
+<div class="grid">
+<article><div class="category">Natural language processing</div>
+<h3>Fake news detection</h3><p>I compared six classifiers using bag-of-words and TF-IDF representations of news articles. I cleaned the text, applied lemmatization and tuned the models to compare classification performance.</p>
+<div class="tags"><span>TF-IDF</span><span>Classification</span><span>Model tuning</span></div></article>
+<article><div class="category">Computer vision</div>
+<h3>Deepfake detection</h3><p>I trained a convolutional neural network as a baseline for classifying real and manipulated images. I then used transfer learning with Xception to explore a second approach.</p>
+<div class="tags"><span>Keras</span><span>CNN</span><span>Xception</span></div></article>
+</div></section></div>
 </main>
-<footer><strong>Sanjay Kumar Tummala · Hyderabad, India</strong>
-<div class="links"><a href="mailto:sanjaykumartummala@gmail.com">Email Sanjay</a><a href="https://www.linkedin.com/in/sanjaykumarcs/">LinkedIn</a><a href="https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view">Résumé</a></div></footer>
+<footer id="contact"><div class="wrap section"><small>Get in touch</small>
+<h2>Sanjay Kumar Tummala</h2>
+<div class="actions"><a href="mailto:sanjaykumartummala@gmail.com">sanjaykumartummala@gmail.com ↗</a><a href="https://www.linkedin.com/in/sanjaykumarcs/">LinkedIn ↗</a><a href="https://github.com/sanjaykumar2607">GitHub ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+<script id="monthly" type="application/json"><!-- monthly --></script>
 </body></html>
-

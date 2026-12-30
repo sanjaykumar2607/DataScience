@@ -1,0 +1,31 @@
+[
+  {
+    "title": "CityPulse",
+    "category": "Public services",
+    "summary": "How quickly did NYC transportation requests close?",
+    "finding": "Of 17,436 requests, 63.1% had a recorded closure within seven days. I flagged 524 missing and 36 reversed timestamps for review.",
+    "tools": [
+      "Python",
+      "SQLite",
+      "Power BI"
+    ],
+    "live": "./CityPulse/dashboard/",
+    "source": "https://github.com/sanjaykumar2607/DataScience/tree/main/CityPulse",
+    "image": "./CityPulse/1.png"
+  },
+  {
+    "title": "RetailLens",
+    "category": "E-commerce",
+    "summary": "Which customers should a retailer try to win back?",
+    "finding": "I grouped 4,338 buyers by recency, frequency and spend. The 405 at-risk buyers are candidates for a controlled retention test.",
+    "tools": [
+      "Pandas",
+      "SQL",
+      "DAX",
+      "Power BI"
+    ],
+    "live": "./RetailLens/",
+    "source": "https://github.com/sanjaykumar2607/DataScience/tree/main/RetailLens",
+    "image": "./RetailLens/report.png"
+  }
+]
